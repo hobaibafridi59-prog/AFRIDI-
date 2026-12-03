@@ -452,7 +452,7 @@ fun RecentActivitySection(recentItems: List<RecentItem>) {
             modifier = Modifier.fillMaxWidth(),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
         ) {
-            items(recentItems) { item ->
+            items(recentItems) { recentItem ->
                 GlassSurface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -470,7 +470,7 @@ fun RecentActivitySection(recentItems: List<RecentItem>) {
                             modifier = Modifier.size(28.dp).clip(androidx.compose.foundation.shape.CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            when (item.state) {
+                            when (recentItem.state) {
                                 OrbState.Success -> {
                                     androidx.compose.material3.Icon(
                                         imageVector = androidx.compose.material3.icons.default.CheckCircle,
@@ -500,12 +500,12 @@ fun RecentActivitySection(recentItems: List<RecentItem>) {
                         Spacer(modifier = androidx.compose.foundation.layout.width(12.dp))
                         Column {
                             Text(
-                                text = item.title,
+                                text = recentItem.title,
                                 style = com.afridi.core.design.AfridiTypography.BodyMedium,
                                 color = AfridiColors.OnSurface
                             )
                             Text(
-                                text = item.timestamp,
+                                text = recentItem.timestamp,
                                 style = com.afridi.core.design.AfridiTypography.Caption,
                                 color = AfridiColors.OnSurfaceVariant
                             )
