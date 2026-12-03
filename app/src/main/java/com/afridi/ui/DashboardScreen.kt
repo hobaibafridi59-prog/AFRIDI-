@@ -453,66 +453,7 @@ fun RecentActivitySection(recentItems: List<RecentItem>) {
             contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
         ) {
             items(recentItems) { recentItem ->
-                val itemState = recentItem.state
-                GlassSurface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                        .padding(bottom = 8.dp)
-                        .clickable(enabled = true, onClick = { })
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier.size(28.dp).clip(androidx.compose.foundation.shape.CircleShape),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            when (itemState) {
-                                OrbState.Success -> {
-                                    androidx.compose.material3.Icon(
-                                        imageVector = androidx.compose.material3.icons.default.CheckCircle,
-                                        contentDescription = "Success",
-                                        tint = AfridiColors.ElectricBlue,
-                                        modifier = androidx.compose.ui.Modifier.size(18.dp)
-                                    )
-                                }
-                                OrbState.Error -> {
-                                    androidx.compose.material3.Icon(
-                                        imageVector = androidx.compose.material3.icons.default.Error,
-                                        contentDescription = "Error",
-                                        tint = AfridiColors.Error,
-                                        modifier = androidx.compose.ui.Modifier.size(18.dp)
-                                    )
-                                }
-                                else -> {
-                                    androidx.compose.material3.Icon(
-                                        imageVector = androidx.compose.material3.icons.default.Info,
-                                        contentDescription = "Info",
-                                        tint = AfridiColors.OnSurfaceVariant,
-                                        modifier = androidx.compose.ui.Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                        }
-                        Spacer(modifier = androidx.compose.foundation.layout.width(12.dp))
-                        Column {
-                            Text(
-                                text = recentItem.title,
-                                style = com.afridi.core.design.AfridiTypography.BodyMedium,
-                                color = AfridiColors.OnSurface
-                            )
-                            Text(
-                                text = recentItem.timestamp,
-                                style = com.afridi.core.design.AfridiTypography.Caption,
-                                color = AfridiColors.OnSurfaceVariant
-                            )
-                        }
-                    }
-                }
+                RecentItemRow(recentItem = recentItem)
             }
         }
     }
@@ -570,6 +511,70 @@ data class RecentItem(
 fun PreviewDashboardIdle() {
     AfridiTheme {
         DashboardPreview(orbState = OrbState.Idle, statusText = "Ready", recognizedText = "", errorMessage = "", permissionGranted = true)
+    }
+}
+
+@Composable
+fun RecentItemRow(recentItem: RecentItem) {
+    val itemState = recentItem.state
+    GlassSurface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .padding(bottom = 8.dp)
+            .clickable(enabled = true, onClick = { })
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier.size(28.dp).clip(androidx.compose.foundation.shape.CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                when (itemState) {
+                    OrbState.Success -> {
+                        androidx.compose.material3.Icon(
+                            imageVector = androidx.compose.material3.icons.default.CheckCircle,
+                            contentDescription = "Success",
+                            tint = AfridiColors.ElectricBlue,
+                            modifier = androidx.compose.ui.Modifier.size(18.dp)
+                        )
+                    }
+                    OrbState.Error -> {
+                        androidx.compose.material3.Icon(
+                            imageVector = androidx.compose.material3.icons.default.Error,
+                            contentDescription = "Error",
+                            tint = AfridiColors.Error,
+                            modifier = androidx.compose.ui.Modifier.size(18.dp)
+                        )
+                    }
+                    else -> {
+                        androidx.compose.material3.Icon(
+                            imageVector = androidx.compose.material3.icons.default.Info,
+                            contentDescription = "Info",
+                            tint = AfridiColors.OnSurfaceVariant,
+                            modifier = androidx.compose.ui.Modifier.size(18.dp)
+                        )
+                    }
+                }
+            }
+            Spacer(modifier = androidx.compose.foundation.layout.width(12.dp))
+            Column {
+                Text(
+                    text = recentItem.title,
+                    style = com.afridi.core.design.AfridiTypography.BodyMedium,
+                    color = AfridiColors.OnSurface
+                )
+                Text(
+                    text = recentItem.timestamp,
+                    style = com.afridi.core.design.AfridiTypography.Caption,
+                    color = AfridiColors.OnSurfaceVariant
+                )
+            }
+        }
     }
 }
 
