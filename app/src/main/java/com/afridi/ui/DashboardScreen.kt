@@ -574,7 +574,7 @@ fun RecentItemRow(recentItem: RecentItem) {
                     }
                 }
             }
-            Spacer(modifier = androidx.compose.foundation.layout.width(12.dp))
+            Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(
                     text = recentItem.title,
