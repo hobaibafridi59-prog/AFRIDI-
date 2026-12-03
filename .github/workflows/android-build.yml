@@ -59,16 +59,20 @@ jobs:
         env:
           GRADLE_OPTS: -Xmx4096m
         run: |
+          set -o pipefail
           ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build_output.log
 
       - name: Find and upload APK artifact
         if: success()
         run: |
-          APK_PATH=$(find app/build/outputs/apk -name "*.apk" | head -1)
+          APK_PATH=$(find app/build -name "*.apk" -not -name "*unaligned*" | head -1)
           if [ -z "$APK_PATH" ]; then
-            echo "No APK found!" >&2
+            echo "No APK found in app/build!"
+            find app/build -type f -name "*.apk" 2>/dev/null || echo "No APK files anywhere in app/build"
+            ls -la app/build/outputs/ 2>/dev/null || echo "No outputs dir"
             exit 1
           fi
+          echo "Found APK: $APK_PATH"
           echo "APK_PATH=$APK_PATH" >> $GITHUB_ENV
 
       - name: Upload APK artifact
