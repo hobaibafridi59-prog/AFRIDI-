@@ -55,36 +55,29 @@ jobs:
           java -version
           ./gradlew --version
 
-      - name: Build debug APK with error capture
-        id: build_step
+      - name: Build debug APK
         env:
           GRADLE_OPTS: -Xmx4096m
         run: |
-          set +e
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace > build_output.log 2>&1
-          BUILD_EXIT=$?
-          echo "BUILD_EXIT_CODE=$BUILD_EXIT" >> $GITHUB_OUTPUT
-          if [ $BUILD_EXIT -ne 0 ]; then
-            echo "BUILD_FAILED=true" >> $GITHUB_OUTPUT
-            echo "::error::Build failed with exit code $BUILD_EXIT"
-          fi
-          cat build_output.log
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build_output.log
 
-      - name: Post build error as commit comment
-        if: failure() && steps.build_step.outputs.BUILD_FAILED == 'true'
-        uses: peter-evans/create-or-update-comment@v4
+      - name: Find and upload APK artifact
+        if: success()
+        run: |
+          APK_PATH=$(find app/build/outputs/apk -name "*.apk" | head -1)
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK found!" >&2
+            exit 1
+          fi
+          echo "APK_PATH=$APK_PATH" >> $GITHUB_ENV
+
+      - name: Upload APK artifact
+        if: success()
+        uses: actions/upload-artifact@v4
         with:
-          token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          commit-id: ${{ github.sha }}
-          body: |
-            ### Build Error Details
-            
-            ```
-            ${{ steps.build_step.outputs.BUILD_EXIT_CODE }}
-            ```
-            
-            See build_output.log for full details.
+          name: afridi-debug-apk
+          path: ${{ env.APK_PATH }}
+          retention-days: 30
 
       - name: Upload build log as artifact
         if: always()
@@ -92,12 +85,4 @@ jobs:
         with:
           name: build-log
           path: build_output.log
-          retention-days: 30
-
-      - name: Upload APK artifact
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: afridi-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
