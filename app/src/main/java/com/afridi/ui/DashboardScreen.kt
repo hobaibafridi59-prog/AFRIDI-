@@ -453,6 +453,7 @@ fun RecentActivitySection(recentItems: List<RecentItem>) {
             contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
         ) {
             items(recentItems) { recentItem ->
+                val itemState = recentItem.state
                 GlassSurface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -470,7 +471,7 @@ fun RecentActivitySection(recentItems: List<RecentItem>) {
                             modifier = Modifier.size(28.dp).clip(androidx.compose.foundation.shape.CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            when (recentItem.state) {
+                            when (itemState) {
                                 OrbState.Success -> {
                                     androidx.compose.material3.Icon(
                                         imageVector = androidx.compose.material3.icons.default.CheckCircle,
