@@ -58,8 +58,11 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation("androidx.lifecycle:lifecycle-runtime-compose")
     implementation("androidx.activity:activity-compose")
-    implementation("androidx.compose.animation:animation")
-    implementation("androidx.compose.material:material-icons-extended")
+implementation("androidx.compose.animation:animation")
+implementation("androidx.compose.material:material-icons-extended")
+implementation("androidx.compose.ui:ui")
+implementation("androidx.compose.foundation:foundation")
+implementation("androidx.compose.material3:material3")
 
     implementation(project(":core:common"))
     implementation(project(":core:design"))
