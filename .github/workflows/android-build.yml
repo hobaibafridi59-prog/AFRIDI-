@@ -56,11 +56,42 @@ jobs:
           ./gradlew --version
 
       - name: Build debug APK
+        id: build_step
         env:
           GRADLE_OPTS: -Xmx4096m
         run: |
-          set -o pipefail
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build_output.log
+          set +e
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace > build_output.log 2>&1
+          BUILD_EXIT=$?
+          echo "BUILD_EXIT_CODE=$BUILD_EXIT" >> $GITHUB_OUTPUT
+          cat build_output.log
+          exit $BUILD_EXIT
+
+      - name: Post build error as commit comment
+        if: failure() && steps.build_step.outputs.BUILD_EXIT_CODE != '0'
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          commit-id: ${{ github.sha }}
+          body: |
+            ### Gradle Build Error
+
+            Exit code: ${{ steps.build_step.outputs.BUILD_EXIT_CODE }}
+
+            ```
+            ${{ steps.build_step.outputs.BUILD_EXIT_CODE }}
+            ```
+
+            Check the build-log artifact for full output.
+
+      - name: Upload build log as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build_output.log
+          retention-days: 30
 
       - name: Find and upload APK artifact
         if: success()
@@ -68,8 +99,7 @@ jobs:
           APK_PATH=$(find app/build -name "*.apk" -not -name "*unaligned*" | head -1)
           if [ -z "$APK_PATH" ]; then
             echo "No APK found in app/build!"
-            find app/build -type f -name "*.apk" 2>/dev/null || echo "No APK files anywhere in app/build"
-            ls -la app/build/outputs/ 2>/dev/null || echo "No outputs dir"
+            find app/build -type f -name "*.apk" 2>/dev/null || echo "No APK files anywhere"
             exit 1
           fi
           echo "Found APK: $APK_PATH"
@@ -81,12 +111,4 @@ jobs:
         with:
           name: afridi-debug-apk
           path: ${{ env.APK_PATH }}
-          retention-days: 30
-
-      - name: Upload build log as artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: build_output.log
           retention-days: 30
