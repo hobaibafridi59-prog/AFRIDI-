@@ -58,17 +58,13 @@ jobs:
       - name: Build debug APK
         env:
           GRADLE_OPTS: -Xmx4096m
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build_output.log
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - name: Show build output on failure
-        if: failure()
-        run: |
-          echo "=== BUILD OUTPUT ==="
-          cat build_output.log 2>/dev/null || echo "No build output log found"
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+      - name: Create Release and upload APK
+        uses: softprops/action-gh-release@v2
+        if: success()
         with:
-          name: afridi-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30
+          files: app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v1.0.0-${{ github.run_number }}
+          release_name: AFRIDI v1.0.0 (Build ${{ github.run_number }})
+          generate_release_notes: false
