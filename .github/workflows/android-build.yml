@@ -47,6 +47,16 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
+      - name: Build environment diagnostics
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          echo "HOME=$HOME"
+          ls -la $ANDROID_HOME/
+          ls -la $ANDROID_HOME/cmdline-tools/latest/bin/ 2>&1 || echo "cmdline-tools not found"
+          java -version
+          ./gradlew --version
+
       - name: Build debug APK
         env:
           GRADLE_OPTS: -Xmx2048m
