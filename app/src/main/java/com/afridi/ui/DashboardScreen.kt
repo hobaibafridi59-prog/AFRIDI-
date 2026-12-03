@@ -188,7 +188,7 @@ fun DashboardScreen() {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            RecentActivitySection(items = recentItems)
+            RecentActivitySection(recentItems = recentItems)
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -436,7 +436,7 @@ fun QuickActionsSection() {
 }
 
 @Composable
-fun RecentActivitySection(items: List<RecentItem>) {
+fun RecentActivitySection(recentItems: List<RecentItem>) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -452,7 +452,7 @@ fun RecentActivitySection(items: List<RecentItem>) {
             modifier = Modifier.fillMaxWidth(),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
         ) {
-            items(items) { item ->
+            items(recentItems) { item ->
                 GlassSurface(
                     modifier = Modifier
                         .fillMaxWidth()
