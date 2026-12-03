@@ -64,6 +64,10 @@ jobs:
           ./gradlew :app:assembleDebug --no-daemon --stacktrace > build_output.log 2>&1
           BUILD_EXIT=$?
           echo "BUILD_EXIT_CODE=$BUILD_EXIT" >> $GITHUB_OUTPUT
+          ERROR_TAIL=$(tail -80 build_output.log)
+          echo "ERROR_TAIL<<EOF" >> $GITHUB_OUTPUT
+          echo "$ERROR_TAIL" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
           cat build_output.log
           exit $BUILD_EXIT
 
@@ -80,10 +84,8 @@ jobs:
             Exit code: ${{ steps.build_step.outputs.BUILD_EXIT_CODE }}
 
             ```
-            ${{ steps.build_step.outputs.BUILD_EXIT_CODE }}
+            ${{ steps.build_step.outputs.ERROR_TAIL }}
             ```
-
-            Check the build-log artifact for full output.
 
       - name: Upload build log as artifact
         if: always()
