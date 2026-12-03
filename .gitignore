@@ -9,5 +9,4 @@ local.properties
 *.jks
 .DS_Store
 /gradle-wrapper.jar
-gradle/wrapper/gradle-wrapper.jar
 backup_*/
