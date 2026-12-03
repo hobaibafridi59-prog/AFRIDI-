@@ -1,6 +1,7 @@
 package com.afridi.ui
 
 import android.Manifest
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -62,6 +64,10 @@ import com.afridi.ui.components.VoiceActionButton
 
 @Composable
 fun DashboardScreen() {
+    LaunchedEffect(Unit) {
+        Log.i("AFRIDI_STARTUP", "DashboardScreen composed")
+    }
+
     val context = LocalContext.current
 
     var orbState by remember { mutableStateOf(OrbState.Idle) }
