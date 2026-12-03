@@ -1,0 +1,13 @@
+*.iml
+.gradle
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.keystore
+*.jks
+.DS_Store
+/gradle-wrapper.jar
+gradle/wrapper/gradle-wrapper.jar
+backup_*/

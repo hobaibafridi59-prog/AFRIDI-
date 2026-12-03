@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AFRIDI</string>
+    <string name="voice_permission_required">Microphone permission required</string>
+    <string name="voice_permission_explanation">AFRIDI needs microphone access to hear your voice commands.</string>
+    <string name="voice_grant_access">Grant Access</string>
+    <string name="voice_microphone_granted">Microphone access granted</string>
+    <string name="voice_listening">Listening...</string>
+    <string name="voice_ready">Ready</string>
+    <string name="voice_processing">Processing...</string>
+    <string name="voice_speaking">Speaking...</string>
+    <string name="voice_error_title">Error</string>
+    <string name="voice_no_speech_recognition">Speech recognition is not available on this device</string>
+    <string name="voice_no_match">No speech recognized</string>
+    <string name="voice_speech_timeout">No speech detected</string>
+    <string name="voice_tts_failed">Text-to-speech initialization failed</string>
+    <string name="voice_you_said">You said:</string>
+</resources>

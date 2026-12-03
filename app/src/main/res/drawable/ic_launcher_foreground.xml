@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Electric blue outer glow -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="60%"
+                android:startColor="#4D00D4FF"
+                android:endColor="#0000D4FF"/>
+        </shape>
+    </item>
+    <!-- Silver circle background -->
+    <item android:left="8%" android:top="8%" android:right="8%" android:bottom="8%">
+        <shape android:shape="oval">
+            <solid android:color="#E0E0E0"/>
+            <stroke android:width="2dp" android:color="#00D4FF"/>
+        </shape>
+    </item>
+    <!-- Inner dark circle -->
+    <item android:left="18%" android:top="18%" android:right="18%" android:bottom="18%">
+        <shape android:shape="oval">
+            <solid android:color="#0A0A0A"/>
+        </shape>
+    </item>
+    <!-- Silver "A" letter -->
+    <item android:left="25%" android:top="25%" android:right="25%" android:bottom="25%">
+        <vector android:width="50%" android:height="50%" android:viewportWidth="100" android:viewportHeight="100" xmlns:android="http://schemas.android.com/apk/res/android">
+            <path android:fillColor="#E0E0E0" android:pathData="M30,75 L50,25 L70,75 Z M45,50 L55,50 M50,35 L50,55"/>
+        </vector>
+    </item>
+    <!-- Electric blue glow ring around letter -->
+    <item android:left="22%" android:top="22%" android:right="22%" android:bottom="22%">
+        <shape android:shape="oval">
+            <stroke android:width="1.5dp" android:color="#00D4FF"/>
+        </shape>
+    </item>
+</layer-list>

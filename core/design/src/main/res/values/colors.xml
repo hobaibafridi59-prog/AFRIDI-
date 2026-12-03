@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="afridi_black">#0A0A0A</color>
+    <color name="afridi_silver">#E0E0E0</color>
+    <color name="afridi_electric_blue">#00D4FF</color>
+    <color name="afridi_electric_blue_dim">#008FB3</color>
+    <color name="afridi_electric_blue_glow">#33E0FF</color>
+    <color name="afridi_surface_dark">#121212</color>
+    <color name="afridi_surface_elevated">#1A1A1A</color>
+    <color name="afridi_on_surface">#FFFFFFFF</color>
+    <color name="afridi_on_surface_variant">#B0B0B0</color>
+    <color name="afridi_outline">#333333</color>
+    <color name="afridi_glass_surface">#1AFFFFFF</color>
+    <color name="afridi_glass_border">#33FFFFFF</color>
+    <color name="afridi_success">#00D4FF</color>
+    <color name="afridi_error">#666666</color>
+
+</resources>
