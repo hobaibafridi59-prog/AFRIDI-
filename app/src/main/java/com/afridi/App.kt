@@ -11,6 +11,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.afridi.core.design.AfridiColors
@@ -34,8 +36,8 @@ fun AfridiApp() {
 
     AnimatedVisibility(
         visible = showSplash,
-        enter = fadeIn(animationSpec = androidx.compose.animation.tween(800)),
-        exit = fadeOut(animationSpec = androidx.compose.animation.tween(800))
+        enter = fadeIn(animationSpec = androidx.compose.animation.core.tween(800)),
+        exit = fadeOut(animationSpec = androidx.compose.animation.core.tween(800))
     ) {
         if (showSplash) {
             LaunchScreen()

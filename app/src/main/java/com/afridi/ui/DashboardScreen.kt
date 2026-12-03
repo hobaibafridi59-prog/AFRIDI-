@@ -2,11 +2,11 @@ package com.afridi.ui
 
 import android.Manifest
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalContentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,18 +22,30 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.icons.default.Mic
-import androidx.compose.material3.icons.default.MicOff
-import androidx.compose.material3.icons.default.Settings
-import androidx.compose.material3.icons.default.Teleport
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.NotificationImportant
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.PrivacyTip
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.afridi.core.design.AfridiColors
@@ -49,7 +62,7 @@ import com.afridi.ui.components.VoiceActionButton
 
 @Composable
 fun DashboardScreen() {
-    val context = LocalContentActivity.current ?: return
+    val context = LocalContext.current
 
     var orbState by remember { mutableStateOf(OrbState.Idle) }
     var isListening by remember { mutableStateOf(false) }
@@ -110,16 +123,16 @@ fun DashboardScreen() {
         }
     }
 
-    val onToggleListening = {
+    val onToggleListening = toggle@ {
         if (!permissionGranted) {
             requestPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-            return@remember
+            return@toggle
         }
         if (!voiceManager.isSpeechRecognitionAvailable()) {
             errorMessage = "Speech recognition is not available on this device"
             orbState = OrbState.Error
             statusText = "Not available"
-            return@remember
+            return@toggle
         }
         if (isListening) {
             voiceManager.stopListening()
@@ -217,14 +230,14 @@ fun TopBar() {
         ) {
             IconButton(onClick = { }) {
                 Icon(
-                    imageVector = androidx.compose.material3.icons.default.Notifications,
+                    imageVector = Icons.Default.Notifications,
                     contentDescription = "Notifications",
                     tint = AfridiColors.OnSurfaceVariant
                 )
             }
             IconButton(onClick = { }) {
                 Icon(
-                    imageVector = androidx.compose.material3.icons.default.MoreVerts,
+                    imageVector = Icons.Default.MoreVert,
                     contentDescription = "More options",
                     tint = AfridiColors.OnSurfaceVariant
                 )
@@ -245,7 +258,7 @@ fun PermissionSection(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = if (permissionGranted) androidx.compose.material3.icons.default.CheckCircle else androidx.compose.material3.icons.default.NotificationImportant,
+            imageVector = if (permissionGranted) Icons.Default.CheckCircle else Icons.Default.NotificationImportant,
             contentDescription = "Microphone permission",
             tint = if (permissionGranted) AfridiColors.ElectricBlue else AfridiColors.OnSurfaceVariant,
             modifier = Modifier.size(20.dp)
@@ -336,7 +349,7 @@ fun ErrorSection(message: String) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = androidx.compose.material3.icons.default.Error,
+                    imageVector = Icons.Default.Error,
                     contentDescription = "Error",
                     tint = AfridiColors.Error,
                     modifier = Modifier.size(20.dp)
@@ -398,7 +411,7 @@ fun QuickActionsSection() {
             QuickActionButton(
                 icon = {
                     androidx.compose.material3.Icon(
-                        imageVector = androidx.compose.material3.icons.default.Mic,
+                        imageVector = Icons.Default.Mic,
                         contentDescription = "Voice AI",
                         tint = AfridiColors.ElectricBlue,
                         modifier = androidx.compose.ui.Modifier.size(24.dp)
@@ -410,7 +423,7 @@ fun QuickActionsSection() {
             QuickActionButton(
                 icon = {
                     androidx.compose.material3.Icon(
-                        imageVector = androidx.compose.material3.icons.default.CameraAlt,
+                        imageVector = Icons.Default.CameraAlt,
                         contentDescription = "Vision AI",
                         tint = AfridiColors.ElectricBlue,
                         modifier = androidx.compose.ui.Modifier.size(24.dp)
@@ -422,7 +435,7 @@ fun QuickActionsSection() {
             QuickActionButton(
                 icon = {
                     androidx.compose.material3.Icon(
-                        imageVector = androidx.compose.material3.icons.default.Smartphone,
+                        imageVector = Icons.Default.Smartphone,
                         contentDescription = "Phone Control",
                         tint = AfridiColors.ElectricBlue,
                         modifier = androidx.compose.ui.Modifier.size(24.dp)
@@ -475,7 +488,7 @@ fun BottomShortcutsSection() {
         SettingsShortcut(
             icon = {
                 androidx.compose.material3.Icon(
-                    imageVector = androidx.compose.material3.icons.default.Security,
+                    imageVector = Icons.Default.Security,
                     contentDescription = "Security",
                     tint = AfridiColors.ElectricBlue,
                     modifier = androidx.compose.ui.Modifier.size(20.dp)
@@ -488,7 +501,7 @@ fun BottomShortcutsSection() {
         SettingsShortcut(
             icon = {
                 androidx.compose.material3.Icon(
-                    imageVector = androidx.compose.material3.icons.default.PrivacyTip,
+                    imageVector = Icons.Default.PrivacyTip,
                     contentDescription = "Privacy",
                     tint = AfridiColors.ElectricBlue,
                     modifier = androidx.compose.ui.Modifier.size(20.dp)
@@ -537,7 +550,7 @@ fun RecentItemRow(recentItem: RecentItem) {
                 when (itemState) {
                     OrbState.Success -> {
                         androidx.compose.material3.Icon(
-                            imageVector = androidx.compose.material3.icons.default.CheckCircle,
+                            imageVector = Icons.Default.CheckCircle,
                             contentDescription = "Success",
                             tint = AfridiColors.ElectricBlue,
                             modifier = androidx.compose.ui.Modifier.size(18.dp)
@@ -545,7 +558,7 @@ fun RecentItemRow(recentItem: RecentItem) {
                     }
                     OrbState.Error -> {
                         androidx.compose.material3.Icon(
-                            imageVector = androidx.compose.material3.icons.default.Error,
+                            imageVector = Icons.Default.Error,
                             contentDescription = "Error",
                             tint = AfridiColors.Error,
                             modifier = androidx.compose.ui.Modifier.size(18.dp)
@@ -553,7 +566,7 @@ fun RecentItemRow(recentItem: RecentItem) {
                     }
                     else -> {
                         androidx.compose.material3.Icon(
-                            imageVector = androidx.compose.material3.icons.default.Info,
+                            imageVector = Icons.Default.Info,
                             contentDescription = "Info",
                             tint = AfridiColors.OnSurfaceVariant,
                             modifier = androidx.compose.ui.Modifier.size(18.dp)
@@ -663,7 +676,7 @@ fun PreviewQuickActions() {
                 QuickActionButton(
                     icon = {
                         androidx.compose.material3.Icon(
-                            imageVector = androidx.compose.material3.icons.default.Mic,
+                            imageVector = Icons.Default.Mic,
                             contentDescription = "Voice AI",
                             tint = AfridiColors.ElectricBlue,
                             modifier = Modifier.size(24.dp)
@@ -675,7 +688,7 @@ fun PreviewQuickActions() {
                 QuickActionButton(
                     icon = {
                         androidx.compose.material3.Icon(
-                            imageVector = androidx.compose.material3.icons.default.CameraAlt,
+                            imageVector = Icons.Default.CameraAlt,
                             contentDescription = "Vision AI",
                             tint = AfridiColors.ElectricBlue,
                             modifier = Modifier.size(24.dp)
@@ -687,7 +700,7 @@ fun PreviewQuickActions() {
                 QuickActionButton(
                     icon = {
                         androidx.compose.material3.Icon(
-                            imageVector = androidx.compose.material3.icons.default.Smartphone,
+                            imageVector = Icons.Default.Smartphone,
                             contentDescription = "Phone Control",
                             tint = AfridiColors.ElectricBlue,
                             modifier = Modifier.size(24.dp)
@@ -767,7 +780,7 @@ fun DashboardPreview(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = androidx.compose.material3.icons.default.Error,
+                        imageVector = Icons.Default.Error,
                         contentDescription = "Error",
                         tint = AfridiColors.Error,
                         modifier = Modifier.size(20.dp)

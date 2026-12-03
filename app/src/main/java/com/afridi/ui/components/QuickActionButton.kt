@@ -1,20 +1,28 @@
 package com.afridi.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.icons.default.Info
-import androidx.compose.material3.icons.default.Settings
-import androidx.compose.material3.icons.default.Teleport
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.unit.dp
 import com.afridi.core.design.AfridiColors
 import com.afridi.core.design.AfridiTheme
@@ -88,7 +96,7 @@ fun VoiceActionButton(
             contentAlignment = Alignment.Center
         ) {
             androidx.compose.material3.Icon(
-                imageVector = androidx.compose.material3.icons.default.Mic,
+                imageVector = Icons.Default.Mic,
                 contentDescription = "Voice",
                 tint = if (isListening) AfridiColors.Black else AfridiColors.OnSurfaceVariant,
                 modifier = Modifier.size(32.dp)

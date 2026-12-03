@@ -1,18 +1,22 @@
 package com.afridi.ui
 
-import androidx.compose.animation.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.animateFloatAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.unit.dp
 import com.afridi.core.design.AfridiColors
 import com.afridi.core.design.AfridiTheme
@@ -22,11 +26,11 @@ import com.afridi.core.design.OrbState
 
 @Composable
 fun LaunchScreen() {
-    var scale by animateFloatAsState(
+    val scale by animateFloatAsState(
         targetValue = 1f,
         animationSpec = tween(durationMillis = 1000)
     )
-    var alpha by animateFloatAsState(
+    val alpha by animateFloatAsState(
         targetValue = 1f,
         animationSpec = tween(durationMillis = 800)
     )
@@ -41,7 +45,7 @@ fun LaunchScreen() {
                 .fillMaxSize()
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.Center
         ) {
             AnimatedAiOrb(
                 modifier = Modifier
